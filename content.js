@@ -30,16 +30,16 @@ const CONTENT = {
     eyebrow: "Performance in sync",
     headline: "Master your flow.",
     subheadline:
-      "RYTM brings together how you feel, what you eat, and what your Fitbit or WHOOP tracks — so you can see the full rhythm behind your day, not scattered scores across five apps.",
-    cta: { label: "Contact us", href: "mailto:hello@rytm.app" },
+      "RYTM brings together your mood, habits, and wearable data so you can understand your day as a whole rather than scattered scores across different apps.",
+    cta: { label: "Contact us", href: "mailto:renataespinosa0014@gmail.com" },
   },
 
   problem: {
     kicker: "The problem",
     headline: "Your wellness data is everywhere. Your insight isn't.",
     paragraphs: [
-      "Sleep lives in your wearable. Meals in one app. Mood in your head — or nowhere at all. Each tool gives generic advice that ignores *your* patterns.",
-      "RYTM puts body, food, and feeling in one place — and learns what a good day looks like *for you* over time.",
+      "Sleep lives in your wearable. Meals in one app. Mood in your head or nowhere at all. Each tool gives generic advice that ignores *your* patterns.",
+      "RYTM aims to put your body, food, and feeling in one place and learns what a good day looks like *for you* over time.",
     ],
     stats: [
       {
@@ -67,7 +67,7 @@ const CONTENT = {
     kicker: "Your daily rhythm",
     headline: "How a typical day with RYTM works",
     intro:
-      "A few minutes of logging. One morning brief. Gentle accountability — without guilt.",
+      "A few minutes of logging. One morning brief. Gentle accountability",
     steps: [
       { icon: "☀", label: "Wake up", detail: "Answer one question: how do you feel overall today?" },
       { icon: "⌁", label: "Sync", detail: "Fitbit or WHOOP updates sleep and activity in the background." },
@@ -79,9 +79,9 @@ const CONTENT = {
 
   agentPipeline: {
     kicker: "Multi-agent AI coach",
-    headline: "Ten specialized agents. One morning brief.",
+    headline: "Ten specialized agents...One morning brief.",
     intro:
-      "When you tap Generate Plan, a coordinated agent pipeline reads your data, routes focus areas, drafts actions, reviews them, and composes a brief — in about thirty seconds.",
+      "When you tap Generate Plan, a coordinated agent pipeline reads your data, routes focus areas, drafts actions, reviews them, and composes a brief.",
     phases: [
       {
         id: "gather",
@@ -136,19 +136,19 @@ const CONTENT = {
       kicker: "Dashboard",
       headline: "One home base for your whole day",
       body: [
-        "See your streak, today's checklist, logged meals, to-dos, and journal — without jumping between apps.",
-        "Start with how you feel, then scroll into action. Everything you need lives on a single screen.",
+        "See your streak, today's checklist, logged meals, to-dos, and journal without jumping between apps.",
+        "Start with how you feel, then scroll into action.",
       ],
-      dayLine: "Open RYTM each morning — your checklist shows exactly what's left today.",
+      dayLine: "Open RYTM each morning, your checklist shows exactly what's left today.",
       diagram: "dashboard",
     },
     {
       id: "check-ins",
       kicker: "Daily Check-In",
-      headline: "Capture how you actually feel — not just what your watch says",
+      headline: "Capture how you actually feel rather than just what your watch says.",
       body: [
         "Sliders and emotion tags cover sleep quality, energy, focus, stress, workload, and mood.",
-        "Takes a few minutes and gives RYTM the context wearables miss — like exam stress or a heavy week.",
+        "Takes a few minutes and gives RYTM the context wearables miss like exam stress or a heavy week.",
       ],
       dayLine: "Tap LOG NOW on your checklist when you're ready to reflect on the day.",
       diagram: "check-in",
@@ -158,8 +158,8 @@ const CONTENT = {
       kicker: "Meals & nutrition",
       headline: "Log food without the homework",
       body: [
-        "Type what you ate, speak it aloud, or snap a photo — RYTM estimates nutrition so you don't have to weigh every ingredient.",
-        "Breakfast, lunch, dinner, snacks, and drinks — all show up on your dashboard for the day.",
+        "Type what you ate, speak it aloud, or snap a photo. RYTM estimates nutrition so you don't have to weigh every ingredient.",
+        "Breakfast, lunch, dinner, snacks, and drinks, all show up on your dashboard for the day.",
       ],
       dayLine: "Hit + MEAL anytime; voice works great for multiple meals at once.",
       diagram: "meals",
@@ -170,17 +170,17 @@ const CONTENT = {
       headline: "Stay motivated — consistency beats hours alone",
       body: [
         "Weekly competitions focus on metrics like sleep *consistency*, not just total sleep time.",
-        "An Overall Leaderboard tracks points over time — friendly competition with people building better rhythms.",
+        "An Overall Leaderboard tracks points over time, a friendly competition with people building better rhythms.",
       ],
-      dayLine: "Check the Leaderboard when you want a nudge — regularity matters more than perfection.",
+      dayLine: "Check the Leaderboard when you want a nudge, regularity matters more than perfection.",
       diagram: "leaderboard",
     },
     {
       id: "coach",
       kicker: "Morning coach",
-      headline: "A short brief and small actions — not a wall of numbers",
+      headline: "A short brief and small actions rather than a wall of numbers",
       subtitle:
-        "After you log how you feel, RYTM builds a Morning Brief — what happened, what it means, and a few focused steps for today.",
+        "After you log how you feel, RYTM builds a Morning Brief, what happened, what it means, and a few focused steps for today.",
       layout: "hero-visual",
       diagram: "coach",
     },
@@ -200,15 +200,15 @@ const CONTENT = {
       },
       {
         q: "How long does daily logging take?",
-        a: "Most people spend a few minutes — one mood slider, a meal log, a check-in, and a short journal entry. Wearable data syncs on its own.",
+        a: "Most people spend a few minutes, one mood slider, a meal log, a check-in, and a short journal entry. Wearable data syncs on its own.",
       },
       {
         q: "What's coming next?",
-        a: "Analytics — deeper trends and progress charts — is on the way. Full AI coaching chat from the dashboard is also in progress.",
+        a: "Analytics — deeper trends and progress charts, is on the way. Full AI coaching chat from the dashboard is also in progress.",
       },
       {
         q: "Who is RYTM for?",
-        a: "Students and anyone juggling intense periods who wants to understand how sleep, stress, food, and mood interact — without living in five different apps.",
+        a: "Students and anyone juggling intense periods who wants to understand how sleep, stress, food, and mood interact.",
       },
     ],
   },
@@ -217,7 +217,7 @@ const CONTENT = {
     kicker: "Get in touch",
     headline: "Want to try RYTM or learn more?",
     body: "We're building in the open. Reach out to connect — or explore the project on GitHub.",
-    cta: { label: "Contact us", href: "mailto:hello@rytm.app" },
+    cta: { label: "Contact us", href: "mailto:renataespinosa0014@gmail.com" },
     note: "Master your flow • Privacy-first • Built for performance",
   },
 

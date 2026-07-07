@@ -106,7 +106,7 @@ img { display: block; max-width: 100%; }
   color: var(--fg-on-dark);
 }
 
-.nav__logo img { width: 2.8rem; height: 2.8rem; }
+.nav__logo img { width: 1.68rem; height: 1.68rem; }
 
 .nav__links { display: none; gap: 0.25rem; }
 
@@ -344,7 +344,7 @@ img { display: block; max-width: 100%; }
 }
 
 .hero__logo {
-  width: min(19.2rem, 83.2vw);
+  width: min(11.52rem, 49.92vw);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 36px var(--blue-glow));
@@ -362,7 +362,7 @@ img { display: block; max-width: 100%; }
   }
 
   .hero__logo {
-    width: clamp(512px, 44.8vw, 672px);
+    width: clamp(307px, 26.88vw, 403px);
   }
 }
 
@@ -696,6 +696,14 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.feature-block__visual:has(.feature-shot) {
+  padding: 0;
+}
+
+.feature-block__visual .feature-shot {
+  border-radius: inherit;
 }
 
 .tone-b .feature-block__visual {

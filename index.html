@@ -34,7 +34,7 @@
         <header class="nav">
           <nav class="nav__inner" aria-label="Main">
             <a class="nav__logo" href="#top" aria-label="RYTM home">
-              <img src="assets/rytm.svg" alt="" width="52" height="52" />
+              <img src="assets/rytm.svg" alt="" width="31" height="31" />
             </a>
             <div class="nav__links">${links}</div>
             <a class="nav__cta" href="${c.nav.cta.href}">${escapeHtml(c.nav.cta.label)}</a>
@@ -171,53 +171,14 @@
     function renderDiagram(type) {
       const diagrams = {
         dashboard: `
-          <div class="mock mock--dash" aria-hidden="true">
-            <div class="mock-dash__screen mock-dash__screen--home">
-              <div class="mock-dash__nav"><span class="is-active">Home</span><span>Coach</span><span>Log</span><span>Leaderboard</span></div>
-              <div class="mock-dash__greet">Welcome Back, <span>Regina</span>.</div>
-              <div class="mock-dash__mood">
-                <span class="mock-dash__mood-label">How are you feeling today?</span>
-                <div class="mock-dash__mood-track"><i style="left:68%"></i></div>
-              </div>
-              <div class="mock-dash__streak-block">
-                <div class="mock-dash__bars mock-dash__bars--left">
-                  <i style="height:55%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:50%"></i>
-                </div>
-                <div class="mock-dash__streak-ring">
-                  <svg viewBox="0 0 120 120">
-                    <defs><linearGradient id="dashGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#7c6df0"/></linearGradient></defs>
-                    <circle cx="60" cy="60" r="48" class="mock-dash__ring-bg"/>
-                    <circle cx="60" cy="60" r="48" class="mock-dash__ring-fg" stroke="url(#dashGrad)" stroke-dasharray="301" stroke-dashoffset="75"/>
-                  </svg>
-                  <div class="mock-dash__streak-num">12</div>
-                  <div class="mock-dash__streak-lbl">day streak</div>
-                  <div class="mock-dash__streak-tasks">3 / 4 today</div>
-                </div>
-                <div class="mock-dash__bars mock-dash__bars--right">
-                  <i style="height:65%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:85%"></i>
-                </div>
-              </div>
-              <div class="mock-dash__week">
-                <span class="is-done">M</span><span class="is-done">T</span><span class="is-done">W</span><span class="is-done">T</span><span class="is-today">F</span><span>S</span><span>S</span>
-              </div>
-              <div class="mock-dash__coach-lbl">RYTM Coach</div>
-              <div class="mock-dash__coach-bar">Ask your coach anything…</div>
-            </div>
-            <div class="mock-dash__screen mock-dash__screen--action">
-              <div class="mock-dash__card mock-dash__card--checklist">
-                <div class="mock-dash__card-title">Today's Checklist</div>
-                <div class="mock-dash__task mock-dash__task--done"><span class="mock-dash__task-icon mock-dash__task-icon--done">☀</span><span>Overall mood</span><span class="mock-dash__pill mock-dash__pill--green">Done</span></div>
-                <div class="mock-dash__task"><span class="mock-dash__task-icon mock-dash__task-icon--meal">◎</span><span>Log a meal</span><span class="mock-dash__pill mock-dash__pill--cyan">+ MEAL</span></div>
-                <div class="mock-dash__task"><span class="mock-dash__task-icon mock-dash__task-icon--check">◉</span><span>Daily Check-In</span><span class="mock-dash__pill mock-dash__pill--purple">LOG NOW</span></div>
-                <div class="mock-dash__task"><span class="mock-dash__task-icon mock-dash__task-icon--journal">✎</span><span>Journal</span><span class="mock-dash__pill mock-dash__pill--amber">Write</span></div>
-              </div>
-              <div class="mock-dash__card mock-dash__card--meal">
-                <div class="mock-dash__card-title mock-dash__card-title--cyan">Meals logged</div>
-                <div class="mock-dash__meal-row"><span class="mock-dash__meal-type">Breakfast</span><span>Eggs & toast · 7:30 AM</span></div>
-                <div class="mock-dash__meal-row"><span class="mock-dash__meal-type">Lunch</span><span>Shawarma · 1:15 PM</span></div>
-              </div>
-            </div>
-          </div>`,
+          <img
+            class="feature-shot feature-shot--dashboard"
+            src="assets/screenshots/dashboard.png"
+            alt="RYTM Dashboard — welcome screen with streak, weekly progress, and coach"
+            loading="lazy"
+            width="1440"
+            height="900"
+          />`,
         "check-in": `
           <div class="mock mock--modal" aria-hidden="true">
             <div class="mock-modal__head">
