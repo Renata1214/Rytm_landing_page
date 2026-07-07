@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RYTM — Master your flow</title>
+  <meta name="description" content="Track how you feel, what you eat, and what your body says — in one simple daily rhythm with RYTM." />
+  <link rel="icon" href="assets/rytm.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="page" id="app"></div>
+
+  <script src="content.js"></script>
+  <script>
+    function escapeHtml(str) {
+      if (str == null) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderInline(text) {
+      return escapeHtml(text).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    }
+
+    function renderNav(c) {
+      const links = c.nav.links.map((l) => `<a class="nav__link" href="${l.href}">${escapeHtml(l.label)}</a>`).join("");
+      const mobileLinks = c.nav.links.map((l) => `<a href="${l.href}">${escapeHtml(l.label)}</a>`).join("");
+      return `
+        <header class="nav">
+          <nav class="nav__inner" aria-label="Main">
+            <a class="nav__logo" href="#top" aria-label="RYTM home">
+              <img src="assets/rytm.svg" alt="" width="32" height="32" />
+              <span>RYTM</span>
+            </a>
+            <div class="nav__links">${links}</div>
+            <a class="nav__cta" href="${c.nav.cta.href}">${escapeHtml(c.nav.cta.label)}</a>
+            <button class="nav__menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+          </nav>
+        </header>
+        <div class="mobile-menu" id="mobile-menu">${mobileLinks}<a href="${c.nav.cta.href}">${escapeHtml(c.nav.cta.label)}</a></div>`;
+    }
+
+    function renderHero(c) {
+      return `
+        <section class="hero" id="top">
+          <div class="container hero__inner">
+            <div class="hero__copy reveal" data-reveal="fade-up">
+              <p class="eyebrow">${escapeHtml(c.hero.eyebrow)}</p>
+              <h1 class="display">${escapeHtml(c.hero.headline)}</h1>
+              <p class="lead">${renderInline(c.hero.subheadline)}</p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="${c.hero.cta.href}">${escapeHtml(c.hero.cta.label)} →</a>
+                <a class="btn btn--ghost" href="#agent-pipeline">See the AI coach</a>
+              </div>
+            </div>
+            <div class="hero__mark reveal" data-reveal="scale-in" style="--reveal-delay:120ms">
+              <img src="assets/rytm.svg" alt="RYTM" class="hero__logo" />
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderProblem(c, tone) {
+      const paragraphs = c.problem.paragraphs.map((p) => `<p>${renderInline(p)}</p>`).join("");
+      const stats = c.problem.stats
+        .map((s) => `<div class="stat-card"><span class="stat-card__value">${escapeHtml(s.value)}</span><span class="stat-card__label">${escapeHtml(s.label)}</span></div>`)
+        .join("");
+      return `
+        <section class="section ${tone}" id="problem">
+          <div class="container split split--problem">
+            <div class="split__left reveal" data-reveal="fade-up">
+              <p class="kicker">${escapeHtml(c.problem.kicker)}</p>
+              <h2 class="title">${escapeHtml(c.problem.headline)}</h2>
+              <div class="prose">${paragraphs}</div>
+            </div>
+            <div class="split__right reveal" data-reveal="fade-up" style="--reveal-delay:100ms">
+              <div class="stat-grid">${stats}</div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderDailyRhythm(c, tone) {
+      const d = c.dailyRhythm;
+      const steps = d.steps
+        .map(
+          (s, i) => `
+          <div class="rhythm-step" style="--step-delay:${i * 70}ms">
+            <div class="rhythm-step__icon">${escapeHtml(s.icon)}</div>
+            <div class="rhythm-step__label">${escapeHtml(s.label)}</div>
+            <p class="rhythm-step__detail">${escapeHtml(s.detail)}</p>
+          </div>`
+        )
+        .join("");
+      return `
+        <section class="section ${tone}" id="daily-rhythm">
+          <div class="container">
+            <div class="section-intro reveal" data-reveal="fade-up">
+              <p class="kicker">${escapeHtml(d.kicker)}</p>
+              <h2 class="title">${escapeHtml(d.headline)}</h2>
+              <p class="lead lead--center">${escapeHtml(d.intro)}</p>
+            </div>
+            <div class="rhythm-flow reveal" data-reveal="slide-in">${steps}</div>
+          </div>
+        </section>`;
+    }
+
+    function renderAgentPipeline(c, tone) {
+      const p = c.agentPipeline;
+      const phases = p.phases
+        .map((phase, pi) => {
+          const agents = phase.agents
+            .map(
+              (a, ai) => `
+              <div class="agent-node${a.loop ? " agent-node--loop" : ""}" style="--node-delay:${pi * 120 + ai * 60}ms">
+                <div class="agent-node__head">
+                  <span class="agent-node__dot"></span>
+                  <span class="agent-node__name">${escapeHtml(a.name)}</span>
+                  ${a.loop ? '<span class="agent-node__badge">↺ review loop</span>' : ""}
+                </div>
+                <p class="agent-node__desc">${escapeHtml(a.desc)}</p>
+              </div>`
+            )
+            .join("");
+          return `
+            <div class="pipeline-phase" style="--phase-delay:${pi * 100}ms">
+              <div class="pipeline-phase__label">${escapeHtml(phase.label)}</div>
+              <div class="pipeline-phase__agents">${agents}</div>
+            </div>`;
+        })
+        .join("");
+
+      const outputItems = p.output.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+
+      return `
+        <section class="section ${tone}" id="agent-pipeline">
+          <div class="container">
+            <div class="section-intro reveal" data-reveal="fade-up">
+              <p class="kicker">${escapeHtml(p.kicker)}</p>
+              <h2 class="title">${escapeHtml(p.headline)}</h2>
+              <p class="lead">${escapeHtml(p.intro)}</p>
+            </div>
+            <div class="agent-pipeline reveal" data-reveal="slide-in">
+              <div class="agent-pipeline__track">${phases}</div>
+              <div class="agent-pipeline__arrow" aria-hidden="true">→</div>
+              <div class="agent-pipeline__output">
+                <div class="output-card">
+                  <span class="output-card__label">${escapeHtml(p.output.label)}</span>
+                  <ul class="output-card__list">${outputItems}</ul>
+                  <span class="output-card__time">~30 sec</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderDiagram(type) {
+      const diagrams = {
+        dashboard: `
+          <div class="diag diag--dashboard" aria-hidden="true">
+            <div class="diag-dash">
+              <div class="diag-dash__ring"><span>4/4</span></div>
+              <div class="diag-dash__col">
+                <div class="diag-dash__row diag-dash__row--done">☀ Overall mood</div>
+                <div class="diag-dash__row">◎ Log meal</div>
+                <div class="diag-dash__row">◉ Check-in</div>
+                <div class="diag-dash__row">✎ Journal</div>
+              </div>
+              <div class="diag-dash__side">
+                <div class="diag-dash__chip">Meals</div>
+                <div class="diag-dash__chip">To-dos</div>
+                <div class="diag-dash__chip">Journal</div>
+              </div>
+            </div>
+          </div>`,
+        "check-in": `
+          <div class="diag diag--checkin" aria-hidden="true">
+            <div class="diag-slider"><span>Sleep</span><div class="diag-slider__bar"><i style="width:72%"></i></div></div>
+            <div class="diag-slider"><span>Energy</span><div class="diag-slider__bar"><i style="width:55%"></i></div></div>
+            <div class="diag-slider"><span>Focus</span><div class="diag-slider__bar"><i style="width:40%"></i></div></div>
+            <div class="diag-slider"><span>Stress</span><div class="diag-slider__bar"><i style="width:68%"></i></div></div>
+            <div class="diag-tags"><span>Calm</span><span>Tired</span><span>Focused</span></div>
+          </div>`,
+        meals: `
+          <div class="diag diag--meals" aria-hidden="true">
+            <div class="diag-meal-path"><span class="diag-meal-path__icon">⌨</span><span>Text</span></div>
+            <div class="diag-meal-path"><span class="diag-meal-path__icon">🎙</span><span>Voice</span></div>
+            <div class="diag-meal-path diag-meal-path--active"><span class="diag-meal-path__icon">📷</span><span>Photo</span></div>
+            <div class="diag-meal-result">→ AI estimates nutrition → Dashboard</div>
+          </div>`,
+        wearables: `
+          <div class="diag diag--wearables" aria-hidden="true">
+            <div class="diag-device">Fitbit</div>
+            <div class="diag-device diag-device--alt">WHOOP</div>
+            <div class="diag-sync-line"></div>
+            <div class="diag-sync-hub">RYTM</div>
+            <div class="diag-sync-tags"><span>Sleep</span><span>HR</span><span>Steps</span><span>Recovery</span></div>
+          </div>`,
+        coach: `
+          <div class="diag diag--coach" aria-hidden="true">
+            <div class="diag-brief">
+              <div class="diag-brief__title">Morning Brief</div>
+              <div class="diag-brief__line"></div>
+              <div class="diag-brief__line diag-brief__line--short"></div>
+            </div>
+            <div class="diag-actions">
+              <div class="diag-action">Sleep · wind down by 11pm</div>
+              <div class="diag-action">Nutrition · add protein at lunch</div>
+              <div class="diag-action">Focus · 25-min deep block</div>
+            </div>
+          </div>`,
+        leaderboard: `
+          <div class="diag diag--leaderboard" aria-hidden="true">
+            <div class="diag-lb-tabs"><span class="is-active">Weekly</span><span>Overall</span></div>
+            <div class="diag-lb-row diag-lb-row--1"><span>1</span><span>You</span><span>94%</span></div>
+            <div class="diag-lb-row"><span>2</span><span>Alex</span><span>91%</span></div>
+            <div class="diag-lb-row"><span>3</span><span>Sam</span><span>88%</span></div>
+            <div class="diag-lb-note">Sleep consistency · not just hours</div>
+          </div>`,
+        streaks: `
+          <div class="diag diag--streaks" aria-hidden="true">
+            <div class="diag-streak-ring">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="diag-streak-ring__bg"/><circle cx="50" cy="50" r="42" class="diag-streak-ring__fg" stroke-dasharray="264" stroke-dashoffset="66"/></svg>
+              <span class="diag-streak-ring__num">12</span>
+              <span class="diag-streak-ring__lbl">day streak</span>
+            </div>
+            <div class="diag-week"><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span></span><span></span></div>
+          </div>`,
+      };
+      return diagrams[type] || "";
+    }
+
+    function renderFeaturesIntro(c) {
+      const f = c.featuresIntro;
+      return `
+        <section class="features-divider" id="features">
+          <div class="container section-intro reveal" data-reveal="fade-up">
+            <p class="kicker kicker--light">${escapeHtml(f.kicker)}</p>
+            <h2 class="title title--light">${escapeHtml(f.headline)}</h2>
+            <p class="lead lead--light">${escapeHtml(f.intro)}</p>
+          </div>
+        </section>`;
+    }
+
+    function renderFeature(feature, tone, index) {
+      const reverse = index % 2 === 1;
+      const paragraphs = feature.body.map((p) => `<p>${renderInline(p)}</p>`).join("");
+      return `
+        <section class="section ${tone} feature-block${reverse ? " feature-block--reverse" : ""}" id="${escapeHtml(feature.id)}">
+          <div class="container feature-block__inner">
+            <div class="feature-block__copy reveal" data-reveal="fade-up">
+              <p class="kicker">${escapeHtml(feature.kicker)}</p>
+              <h2 class="title title--sm">${escapeHtml(feature.headline)}</h2>
+              <div class="prose">${paragraphs}</div>
+              <p class="dayline"><strong>Your day:</strong> ${renderInline(feature.dayLine)}</p>
+            </div>
+            <div class="feature-block__visual reveal" data-reveal="scale-in" style="--reveal-delay:80ms">
+              ${renderDiagram(feature.diagram)}
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderFeatures(c, nextTone) {
+      return c.features.map((f, i) => renderFeature(f, nextTone(), i)).join("");
+    }
+
+    function renderFaq(c, tone) {
+      const items = c.faq.items
+        .map(
+          (item, i) => `
+          <div class="faq-item" data-faq="${i}">
+            <button class="faq-item__q" type="button" aria-expanded="false">
+              <span>${escapeHtml(item.q)}</span><span class="faq-item__icon">+</span>
+            </button>
+            <div class="faq-item__a">${renderInline(item.a)}</div>
+          </div>`
+        )
+        .join("");
+      return `
+        <section class="section ${tone}" id="faq">
+          <div class="container container--narrow">
+            <div class="section-intro reveal" data-reveal="fade-up">
+              <p class="kicker">${escapeHtml(c.faq.kicker)}</p>
+              <h2 class="title">${escapeHtml(c.faq.headline)}</h2>
+            </div>
+            <div class="faq-list reveal" data-reveal="fade-up">${items}</div>
+          </div>
+        </section>`;
+    }
+
+    function renderJoin(c, tone) {
+      return `
+        <section class="section ${tone} cta-section" id="join">
+          <div class="container container--narrow section-intro reveal" data-reveal="fade-up">
+            <p class="kicker">${escapeHtml(c.join.kicker)}</p>
+            <h2 class="title">${escapeHtml(c.join.headline)}</h2>
+            <p class="lead lead--center">${renderInline(c.join.body)}</p>
+            <div class="cta-section__actions">
+              <a class="btn btn--primary" href="${c.join.cta.href}">${escapeHtml(c.join.cta.label)}</a>
+              <a class="btn btn--ghost" href="${c.repo.url}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+            ${c.join.note ? `<p class="cta-section__note">${escapeHtml(c.join.note)}</p>` : ""}
+          </div>
+        </section>`;
+    }
+
+    function renderFooter(c) {
+      const links = c.footer.links.map((l) => `<a href="${l.href}">${escapeHtml(l.label)}</a>`).join("");
+      return `
+        <footer class="footer">
+          <div class="container footer__inner">
+            <div><p class="footer__brand">RYTM</p><p class="footer__tagline">${escapeHtml(c.footer.tagline)}</p></div>
+            <div class="footer__links">${links}</div>
+            <p class="footer__copy">${escapeHtml(c.footer.copyright)}</p>
+          </div>
+        </footer>`;
+    }
+
+    function renderPage() {
+      const c = window.CONTENT;
+      document.title = c.meta.title;
+      document.querySelector('meta[name="description"]').content = c.meta.description;
+      let i = 0;
+      const nextTone = () => (i++ % 2 === 0 ? "tone-a" : "tone-b");
+      document.getElementById("app").innerHTML = [
+        renderNav(c),
+        renderHero(c),
+        renderProblem(c, nextTone()),
+        renderDailyRhythm(c, nextTone()),
+        renderAgentPipeline(c, nextTone()),
+        renderFeaturesIntro(c),
+        renderFeatures(c, nextTone),
+        renderFaq(c, nextTone()),
+        renderJoin(c, nextTone()),
+        renderFooter(c),
+      ].join("");
+    }
+
+    function bindRevealAnimations() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -32px 0px" }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    }
+
+    function bindInteractions() {
+      document.getElementById("menu-btn")?.addEventListener("click", () => {
+        const menu = document.getElementById("mobile-menu");
+        const open = menu.classList.toggle("is-open");
+        document.getElementById("menu-btn").setAttribute("aria-expanded", open);
+      });
+      document.querySelectorAll(".mobile-menu a").forEach((a) =>
+        a.addEventListener("click", () => document.getElementById("mobile-menu").classList.remove("is-open"))
+      );
+      document.querySelectorAll(".faq-item__q").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const open = item.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open);
+        });
+      });
+      bindRevealAnimations();
+    }
+
+    renderPage();
+    bindInteractions();
+  </script>
+</body>
+</html>
