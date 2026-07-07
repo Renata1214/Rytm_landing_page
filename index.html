@@ -34,8 +34,7 @@
         <header class="nav">
           <nav class="nav__inner" aria-label="Main">
             <a class="nav__logo" href="#top" aria-label="RYTM home">
-              <img src="assets/rytm.svg" alt="" width="32" height="32" />
-              <span>RYTM</span>
+              <img src="assets/rytm.svg" alt="" width="52" height="52" />
             </a>
             <div class="nav__links">${links}</div>
             <a class="nav__cta" href="${c.nav.cta.href}">${escapeHtml(c.nav.cta.label)}</a>
@@ -49,17 +48,19 @@
       return `
         <section class="hero" id="top">
           <div class="container hero__inner">
-            <div class="hero__copy reveal" data-reveal="fade-up">
-              <p class="eyebrow">${escapeHtml(c.hero.eyebrow)}</p>
-              <h1 class="display">${escapeHtml(c.hero.headline)}</h1>
-              <p class="lead">${renderInline(c.hero.subheadline)}</p>
-              <div class="hero__actions">
-                <a class="btn btn--primary" href="${c.hero.cta.href}">${escapeHtml(c.hero.cta.label)} →</a>
-                <a class="btn btn--ghost" href="#agent-pipeline">See the AI coach</a>
+            <div class="hero__layout reveal" data-reveal="fade-up">
+              <div class="hero__copy">
+                <p class="eyebrow">${escapeHtml(c.hero.eyebrow)}</p>
+                <h1 class="display">${escapeHtml(c.hero.headline)}</h1>
+                <p class="lead">${renderInline(c.hero.subheadline)}</p>
+                <div class="hero__actions">
+                  <a class="btn btn--primary" href="${c.hero.cta.href}">${escapeHtml(c.hero.cta.label)} →</a>
+                  <a class="btn btn--ghost" href="#agent-pipeline">See the AI coach</a>
+                </div>
               </div>
-            </div>
-            <div class="hero__mark reveal" data-reveal="scale-in" style="--reveal-delay:120ms">
-              <img src="assets/rytm.svg" alt="RYTM" class="hero__logo" />
+              <div class="hero__mark" aria-hidden="true">
+                <img src="assets/rytm.svg" alt="" class="hero__logo" />
+              </div>
             </div>
           </div>
         </section>`;
@@ -68,7 +69,14 @@
     function renderProblem(c, tone) {
       const paragraphs = c.problem.paragraphs.map((p) => `<p>${renderInline(p)}</p>`).join("");
       const stats = c.problem.stats
-        .map((s) => `<div class="stat-card"><span class="stat-card__value">${escapeHtml(s.value)}</span><span class="stat-card__label">${escapeHtml(s.label)}</span></div>`)
+        .map(
+          (s) => `
+          <div class="stat-card">
+            <span class="stat-card__value">${escapeHtml(s.value)}</span>
+            <span class="stat-card__label">${escapeHtml(s.label)}</span>
+            ${s.detail ? `<p class="stat-card__detail">${renderInline(s.detail)}</p>` : ""}
+          </div>`
+        )
         .join("");
       return `
         <section class="section ${tone}" id="problem">
@@ -138,7 +146,7 @@
       const outputItems = p.output.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
 
       return `
-        <section class="section ${tone}" id="agent-pipeline">
+        <section class="section ${tone} section--agent" id="agent-pipeline">
           <div class="container">
             <div class="section-intro reveal" data-reveal="fade-up">
               <p class="kicker">${escapeHtml(p.kicker)}</p>
@@ -163,75 +171,164 @@
     function renderDiagram(type) {
       const diagrams = {
         dashboard: `
-          <div class="diag diag--dashboard" aria-hidden="true">
-            <div class="diag-dash">
-              <div class="diag-dash__ring"><span>4/4</span></div>
-              <div class="diag-dash__col">
-                <div class="diag-dash__row diag-dash__row--done">☀ Overall mood</div>
-                <div class="diag-dash__row">◎ Log meal</div>
-                <div class="diag-dash__row">◉ Check-in</div>
-                <div class="diag-dash__row">✎ Journal</div>
+          <div class="mock mock--dash" aria-hidden="true">
+            <div class="mock-dash__screen mock-dash__screen--home">
+              <div class="mock-dash__nav"><span class="is-active">Home</span><span>Coach</span><span>Log</span><span>Leaderboard</span></div>
+              <div class="mock-dash__greet">Welcome Back, <span>Regina</span>.</div>
+              <div class="mock-dash__mood">
+                <span class="mock-dash__mood-label">How are you feeling today?</span>
+                <div class="mock-dash__mood-track"><i style="left:68%"></i></div>
               </div>
-              <div class="diag-dash__side">
-                <div class="diag-dash__chip">Meals</div>
-                <div class="diag-dash__chip">To-dos</div>
-                <div class="diag-dash__chip">Journal</div>
+              <div class="mock-dash__streak-block">
+                <div class="mock-dash__bars mock-dash__bars--left">
+                  <i style="height:55%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:50%"></i>
+                </div>
+                <div class="mock-dash__streak-ring">
+                  <svg viewBox="0 0 120 120">
+                    <defs><linearGradient id="dashGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#7c6df0"/></linearGradient></defs>
+                    <circle cx="60" cy="60" r="48" class="mock-dash__ring-bg"/>
+                    <circle cx="60" cy="60" r="48" class="mock-dash__ring-fg" stroke="url(#dashGrad)" stroke-dasharray="301" stroke-dashoffset="75"/>
+                  </svg>
+                  <div class="mock-dash__streak-num">12</div>
+                  <div class="mock-dash__streak-lbl">day streak</div>
+                  <div class="mock-dash__streak-tasks">3 / 4 today</div>
+                </div>
+                <div class="mock-dash__bars mock-dash__bars--right">
+                  <i style="height:65%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:85%"></i>
+                </div>
+              </div>
+              <div class="mock-dash__week">
+                <span class="is-done">M</span><span class="is-done">T</span><span class="is-done">W</span><span class="is-done">T</span><span class="is-today">F</span><span>S</span><span>S</span>
+              </div>
+              <div class="mock-dash__coach-lbl">RYTM Coach</div>
+              <div class="mock-dash__coach-bar">Ask your coach anything…</div>
+            </div>
+            <div class="mock-dash__screen mock-dash__screen--action">
+              <div class="mock-dash__card mock-dash__card--checklist">
+                <div class="mock-dash__card-title">Today's Checklist</div>
+                <div class="mock-dash__task mock-dash__task--done"><span class="mock-dash__task-icon mock-dash__task-icon--done">☀</span><span>Overall mood</span><span class="mock-dash__pill mock-dash__pill--green">Done</span></div>
+                <div class="mock-dash__task"><span class="mock-dash__task-icon mock-dash__task-icon--meal">◎</span><span>Log a meal</span><span class="mock-dash__pill mock-dash__pill--cyan">+ MEAL</span></div>
+                <div class="mock-dash__task"><span class="mock-dash__task-icon mock-dash__task-icon--check">◉</span><span>Daily Check-In</span><span class="mock-dash__pill mock-dash__pill--purple">LOG NOW</span></div>
+                <div class="mock-dash__task"><span class="mock-dash__task-icon mock-dash__task-icon--journal">✎</span><span>Journal</span><span class="mock-dash__pill mock-dash__pill--amber">Write</span></div>
+              </div>
+              <div class="mock-dash__card mock-dash__card--meal">
+                <div class="mock-dash__card-title mock-dash__card-title--cyan">Meals logged</div>
+                <div class="mock-dash__meal-row"><span class="mock-dash__meal-type">Breakfast</span><span>Eggs & toast · 7:30 AM</span></div>
+                <div class="mock-dash__meal-row"><span class="mock-dash__meal-type">Lunch</span><span>Shawarma · 1:15 PM</span></div>
               </div>
             </div>
           </div>`,
         "check-in": `
-          <div class="diag diag--checkin" aria-hidden="true">
-            <div class="diag-slider"><span>Sleep</span><div class="diag-slider__bar"><i style="width:72%"></i></div></div>
-            <div class="diag-slider"><span>Energy</span><div class="diag-slider__bar"><i style="width:55%"></i></div></div>
-            <div class="diag-slider"><span>Focus</span><div class="diag-slider__bar"><i style="width:40%"></i></div></div>
-            <div class="diag-slider"><span>Stress</span><div class="diag-slider__bar"><i style="width:68%"></i></div></div>
-            <div class="diag-tags"><span>Calm</span><span>Tired</span><span>Focused</span></div>
+          <div class="mock mock--modal" aria-hidden="true">
+            <div class="mock-modal__head">
+              <span class="mock-modal__title">Daily Check-In</span>
+              <span class="mock-modal__close">×</span>
+            </div>
+            <div class="mock-checkin__grid">
+              <div class="mock-slider-row">
+                <p class="mock-slider-row__q">When you woke up, how rested did you feel?</p>
+                <div class="mock-slider-row__track"><i style="left:42%"></i></div>
+                <div class="mock-slider-row__ends"><span>Not at all rested</span><span>Fully rested</span></div>
+              </div>
+              <div class="mock-slider-row">
+                <p class="mock-slider-row__q">How much energy did you feel you had today?</p>
+                <div class="mock-slider-row__track"><i style="left:55%"></i></div>
+                <div class="mock-slider-row__ends"><span>No energy</span><span>Very high energy</span></div>
+              </div>
+              <div class="mock-slider-row">
+                <p class="mock-slider-row__q">Were you able to concentrate today?</p>
+                <div class="mock-slider-row__track"><i style="left:38%"></i></div>
+                <div class="mock-slider-row__ends"><span>Not at all</span><span>Fully able</span></div>
+              </div>
+              <div class="mock-slider-row">
+                <p class="mock-slider-row__q">Overall, how stressful did today feel?</p>
+                <div class="mock-slider-row__track"><i style="left:62%"></i></div>
+                <div class="mock-slider-row__ends"><span>Not at all</span><span>Extremely</span></div>
+              </div>
+            </div>
+            <p class="mock-checkin__prompt">Which emotions did you feel today? <em>Select all that apply.</em></p>
+            <div class="mock-tags">
+              <span>Bored</span><span>Sad</span><span>Tired</span><span>Tense</span>
+              <span>Content</span><span>Relaxed</span><span>Happy</span><span>Alert</span>
+            </div>
+            <div class="mock-modal__foot">
+              <span class="mock-btn mock-btn--ghost">Cancel</span>
+              <span class="mock-btn mock-btn--primary">Submit Check-In</span>
+            </div>
           </div>`,
         meals: `
-          <div class="diag diag--meals" aria-hidden="true">
-            <div class="diag-meal-path"><span class="diag-meal-path__icon">⌨</span><span>Text</span></div>
-            <div class="diag-meal-path"><span class="diag-meal-path__icon">🎙</span><span>Voice</span></div>
-            <div class="diag-meal-path diag-meal-path--active"><span class="diag-meal-path__icon">📷</span><span>Photo</span></div>
-            <div class="diag-meal-result">→ AI estimates nutrition → Dashboard</div>
-          </div>`,
-        wearables: `
-          <div class="diag diag--wearables" aria-hidden="true">
-            <div class="diag-device">Fitbit</div>
-            <div class="diag-device diag-device--alt">WHOOP</div>
-            <div class="diag-sync-line"></div>
-            <div class="diag-sync-hub">RYTM</div>
-            <div class="diag-sync-tags"><span>Sleep</span><span>HR</span><span>Steps</span><span>Recovery</span></div>
-          </div>`,
-        coach: `
-          <div class="diag diag--coach" aria-hidden="true">
-            <div class="diag-brief">
-              <div class="diag-brief__title">Morning Brief</div>
-              <div class="diag-brief__line"></div>
-              <div class="diag-brief__line diag-brief__line--short"></div>
+          <div class="mock mock--modal mock--meal" aria-hidden="true">
+            <div class="mock-modal__head">
+              <span class="mock-modal__title">Log Meal</span>
+              <span class="mock-modal__close">×</span>
             </div>
-            <div class="diag-actions">
-              <div class="diag-action">Sleep · wind down by 11pm</div>
-              <div class="diag-action">Nutrition · add protein at lunch</div>
-              <div class="diag-action">Focus · 25-min deep block</div>
+            <p class="mock-meal__hint">Describe all your meals at once and we'll organize them for you</p>
+            <div class="mock-meal__parse">
+              <div class="mock-meal__input">e.g. I had eggs for breakfast… <span class="mock-meal__mic">🎙</span></div>
+              <span class="mock-btn mock-btn--primary mock-btn--sm">Parse meals</span>
+            </div>
+            <div class="mock-meal__fields">
+              <div class="mock-field"><label>Meal Type</label><div class="mock-select">Breakfast ▾</div></div>
+              <div class="mock-field"><label>Time of Meal</label><div class="mock-select mock-select--muted">--:-- 🕐</div></div>
+            </div>
+            <div class="mock-field"><label>Description</label><div class="mock-textarea">What did you eat?</div></div>
+            <div class="mock-field"><label>Photo (optional)</label>
+              <div class="mock-upload"><span class="mock-upload__icon">↑</span><span>Click to upload image</span></div>
+            </div>
+            <div class="mock-modal__foot mock-modal__foot--meal">
+              <span class="mock-btn mock-btn--wide mock-btn--ghost">+ Add another meal</span>
+              <div class="mock-modal__foot-row">
+                <span class="mock-btn mock-btn--ghost">Cancel</span>
+                <span class="mock-btn mock-btn--primary">Log meal</span>
+              </div>
             </div>
           </div>`,
         leaderboard: `
-          <div class="diag diag--leaderboard" aria-hidden="true">
-            <div class="diag-lb-tabs"><span class="is-active">Weekly</span><span>Overall</span></div>
-            <div class="diag-lb-row diag-lb-row--1"><span>1</span><span>You</span><span>94%</span></div>
-            <div class="diag-lb-row"><span>2</span><span>Alex</span><span>91%</span></div>
-            <div class="diag-lb-row"><span>3</span><span>Sam</span><span>88%</span></div>
-            <div class="diag-lb-note">Sleep consistency · not just hours</div>
-          </div>`,
-        streaks: `
-          <div class="diag diag--streaks" aria-hidden="true">
-            <div class="diag-streak-ring">
-              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="diag-streak-ring__bg"/><circle cx="50" cy="50" r="42" class="diag-streak-ring__fg" stroke-dasharray="264" stroke-dashoffset="66"/></svg>
-              <span class="diag-streak-ring__num">12</span>
-              <span class="diag-streak-ring__lbl">day streak</span>
+          <div class="mock mock--lb" aria-hidden="true">
+            <div class="mock-lb__main">
+              <div class="mock-lb__head">← Leaderboard</div>
+              <div class="mock-lb__metric">Cardio Zone Minutes</div>
+              <div class="mock-lb__dates">19/02/2026 – 26/02/2026</div>
+              <div class="mock-podium">
+                <div class="mock-podium__place mock-podium__place--2">
+                  <div class="mock-avatar">F</div><span class="mock-podium__name">Farah</span>
+                  <div class="mock-podium__bar">2</div><span class="mock-podium__pts">612 pts</span>
+                </div>
+                <div class="mock-podium__place mock-podium__place--1">
+                  <div class="mock-avatar mock-avatar--gold">A</div><span class="mock-podium__name">Ameena</span>
+                  <div class="mock-podium__bar mock-podium__bar--tall">1</div><span class="mock-podium__pts">932 pts</span>
+                </div>
+                <div class="mock-podium__place mock-podium__place--3">
+                  <div class="mock-avatar">M</div><span class="mock-podium__name">Mehdi</span>
+                  <div class="mock-podium__bar mock-podium__bar--short">3</div><span class="mock-podium__pts">592 pts</span>
+                </div>
+              </div>
+              <div class="mock-lb__list">
+                <div class="mock-lb__row"><span>4</span><span class="mock-avatar mock-avatar--sm">I</span><span>Imen M.</span><span class="mock-lb__badge">540 pts</span></div>
+                <div class="mock-lb__row"><span>5</span><span class="mock-avatar mock-avatar--sm">R</span><span>Regina</span><span class="mock-lb__badge">512 pts</span></div>
+              </div>
             </div>
-            <div class="diag-week"><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span></span><span></span></div>
+            <div class="mock-lb__side">
+              <div class="mock-lb-side__title">🏆 Overall Leaderboard</div>
+              <div class="mock-lb-side__top">
+                <div><span class="mock-avatar mock-avatar--sm">B</span><span>158</span></div>
+                <div class="mock-lb-side__winner"><span class="mock-avatar mock-avatar--gold mock-avatar--sm">D</span><span>165</span></div>
+                <div><span class="mock-avatar mock-avatar--sm">E</span><span>150</span></div>
+              </div>
+              <div class="mock-lb-side__row"><span>4</span><span>Imen M.</span><span>132</span></div>
+              <div class="mock-lb-side__row"><span>5</span><span>Farah</span><span>128</span></div>
+              <div class="mock-lb-side__more">View more (11)</div>
+            </div>
           </div>`,
+        coach: `
+          <img
+            class="feature-shot feature-shot--coach"
+            src="summarycoach.png"
+            alt="RYTM Morning Coach — daily brief with metrics, insights, and personalized actions"
+            loading="lazy"
+            width="1440"
+            height="900"
+          />`,
       };
       return diagrams[type] || "";
     }
@@ -239,16 +336,33 @@
     function renderFeaturesIntro(c) {
       const f = c.featuresIntro;
       return `
-        <section class="features-divider" id="features">
+        <div class="features-break" aria-hidden="true"></div>
+        <section class="features-divider tone-a" id="features">
           <div class="container section-intro reveal" data-reveal="fade-up">
-            <p class="kicker kicker--light">${escapeHtml(f.kicker)}</p>
-            <h2 class="title title--light">${escapeHtml(f.headline)}</h2>
-            <p class="lead lead--light">${escapeHtml(f.intro)}</p>
+            <p class="kicker">${escapeHtml(f.kicker)}</p>
+            <h2 class="title">${escapeHtml(f.headline)}</h2>
+            <p class="lead lead--center">${escapeHtml(f.intro)}</p>
           </div>
         </section>`;
     }
 
     function renderFeature(feature, tone, index) {
+      if (feature.layout === "hero-visual") {
+        return `
+          <section class="section ${tone} feature-hero" id="${escapeHtml(feature.id)}">
+            <div class="container feature-hero__inner">
+              <div class="feature-hero__head reveal" data-reveal="fade-up">
+                <p class="kicker">${escapeHtml(feature.kicker)}</p>
+                <h2 class="title">${escapeHtml(feature.headline)}</h2>
+                <p class="lead lead--center">${renderInline(feature.subtitle)}</p>
+              </div>
+              <div class="feature-hero__visual reveal" data-reveal="scale-in">
+                ${renderDiagram(feature.diagram)}
+              </div>
+            </div>
+          </section>`;
+      }
+
       const reverse = index % 2 === 1;
       const paragraphs = feature.body.map((p) => `<p>${renderInline(p)}</p>`).join("");
       return `
@@ -328,7 +442,9 @@
       document.title = c.meta.title;
       document.querySelector('meta[name="description"]').content = c.meta.description;
       let i = 0;
-      const nextTone = () => (i++ % 2 === 0 ? "tone-a" : "tone-b");
+      const nextTone = () => (i++ % 2 === 0 ? "tone-b" : "tone-a");
+      let fi = 0;
+      const nextFeatureTone = () => (fi++ % 2 === 0 ? "tone-a" : "tone-b");
       document.getElementById("app").innerHTML = [
         renderNav(c),
         renderHero(c),
@@ -336,7 +452,7 @@
         renderDailyRhythm(c, nextTone()),
         renderAgentPipeline(c, nextTone()),
         renderFeaturesIntro(c),
-        renderFeatures(c, nextTone),
+        renderFeatures(c, nextFeatureTone),
         renderFaq(c, nextTone()),
         renderJoin(c, nextTone()),
         renderFooter(c),

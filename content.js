@@ -42,9 +42,24 @@ const CONTENT = {
       "RYTM puts body, food, and feeling in one place — and learns what a good day looks like *for you* over time.",
     ],
     stats: [
-      { value: "5+", label: "apps people juggle daily" },
-      { value: "0", label: "unified view of body + mood + food" },
-      { value: "1", label: "rhythm RYTM gives you back" },
+      {
+        value: "Multiple apps",
+        label: "Your data is scattered",
+        detail:
+          "Sleep, nutrition, exercise, mood, and stress all live in different apps that never communicate with each other.",
+      },
+      {
+        value: "Missing context",
+        label: 'The "why" is missing',
+        detail:
+          "Wearables can tell you what happened, but not why you felt stressed, unmotivated, or unable to focus.",
+      },
+      {
+        value: "One understanding",
+        label: "RYTM connects the dots",
+        detail:
+          "By combining biometrics, emotional reflections, and daily context, RYTM builds a complete picture of your day and delivers personalized guidance.",
+      },
     ],
   },
 
@@ -112,7 +127,7 @@ const CONTENT = {
   featuresIntro: {
     kicker: "Features",
     headline: "Everything in one place",
-    intro: "From your morning dashboard to your evening streak — each piece connects into a single daily rhythm.",
+    intro: "Your dashboard, check-ins, meals, leaderboard, and morning coach — each piece of the same daily rhythm.",
   },
 
   features: [
@@ -150,28 +165,6 @@ const CONTENT = {
       diagram: "meals",
     },
     {
-      id: "wearables",
-      kicker: "Wearables",
-      headline: "Sleep and activity — without extra typing",
-      body: [
-        "Connect Fitbit or WHOOP once. Sleep, steps, heart rate, and recovery flow in automatically.",
-        "RYTM uses your *own* baseline over time — so advice reflects your normal, not a generic average.",
-      ],
-      dayLine: "Connect under Integrations; data syncs as you go through your day.",
-      diagram: "wearables",
-    },
-    {
-      id: "coach",
-      kicker: "Morning coach",
-      headline: "A short brief and small actions — not a wall of numbers",
-      body: [
-        "After you set a goal and log how you feel, RYTM builds a Morning Brief: what happened, what it means, and 2–3 focused steps for today.",
-        "Suggestions cover sleep, recovery, nutrition, stress, and focus — grounded in *your* recent data.",
-      ],
-      dayLine: "Open Coach after your morning mood — generate your plan in about thirty seconds.",
-      diagram: "coach",
-    },
-    {
       id: "leaderboard",
       kicker: "Leaderboard",
       headline: "Stay motivated — consistency beats hours alone",
@@ -183,15 +176,13 @@ const CONTENT = {
       diagram: "leaderboard",
     },
     {
-      id: "streaks",
-      kicker: "Streaks & habits",
-      headline: "Gentle accountability that rewards showing up",
-      body: [
-        "Complete all four daily tasks — overall mood, a meal, check-in, and journal — to grow your streak.",
-        "A weekly view shows your momentum. Miss a day? One check-in can keep your streak alive.",
-      ],
-      dayLine: "Your streak ring on the dashboard fills as you finish each task.",
-      diagram: "streaks",
+      id: "coach",
+      kicker: "Morning coach",
+      headline: "A short brief and small actions — not a wall of numbers",
+      subtitle:
+        "After you log how you feel, RYTM builds a Morning Brief — what happened, what it means, and a few focused steps for today.",
+      layout: "hero-visual",
+      diagram: "coach",
     },
   ],
 
